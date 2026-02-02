@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Pratik Sagvekar - B.Tech CSE Student specializing in Generative AI & Prompt Engineering. Building AI systems that solve real-world problems.">
+  <meta name="keywords" content="Pratik Sagvekar, Generative AI, Prompt Engineering, AI Developer, Portfolio">
+  <meta name="author" content="Pratik Sagvekar">
+
+  <title>Pratik Sagvekar | AI Engineer & Prompt Specialist</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Inline critical styles for hero section -->
+  <style>
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: var(--z-fixed);
+      padding: var(--spacing-sm) 0;
+      transition: all var(--transition-base);
+    }
+
+    .navbar.scrolled {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: var(--spacing-lg);
+      list-style: none;
+    }
+
+    .nav-link {
+      color: var(--color-text-secondary);
+      font-weight: var(--font-weight-medium);
+      transition: color var(--transition-base);
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--color-text-primary);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-accent-gradient);
+      transition: width var(--transition-base);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-menu a {
+      color: var(--color-text-secondary);
+      font-weight: var(--font-weight-medium);
+      transition: color var(--transition-base);
+    }
+
+    .nav-menu a:hover {
+      color: var(--color-text-primary);
+    }
+
+    /* Pattern Node - Minimal Hover Effect */
+    .pattern-node:hover {
+      border-left-color: rgba(157, 143, 184, 0.6);
+      padding-left: calc(var(--spacing-xl) + 4px);
+    }
+
+    .pattern-node:hover h3 {
+      color: var(--color-accent-primary);
+    }
+
+    /* Connection Lines - Subtle Animation */
+    .connection-line {
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Cross-Role Strengths Section - Isolation from Stack Animation */
+    #cross-role-strengths {
+      position: relative !important;
+      transform: none !important;
+      will-change: auto !important;
+      isolation: isolate;
+    }
+
+    #cross-role-strengths .container {
+      position: relative !important;
+      transform: none !important;
+    }
+
+    /* Hero Section */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* Profile Card Container */
+    .profile-card-container {
+      position: absolute;
+      right: 12%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      width: 380px;
+      height: 480px;
+      perspective: 1000px;
+    }
+
+    .profile-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: rgba(20, 20, 35, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(157, 143, 184, 0.2);
+      border-radius: 24px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    }
+
+    /* Gradient Background */
+    .profile-card-gradient {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(145deg,
+          rgba(96, 73, 110, 0.55) 0%,
+          rgba(113, 196, 255, 0.27) 100%);
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .profile-card:hover .profile-card-gradient {
+      opacity: 1;
+    }
+
+    /* Geometric Pattern */
+    .profile-card-pattern {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 80px;
+      height: 80px;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.1) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.1) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      opacity: 0.3;
+      z-index: 2;
+    }
+
+    /* Profile Information */
+    .profile-card-info {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 3;
+      padding: 0 30px;
+    }
+
+    .profile-card-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 8px 0;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.75);
+      margin: 0;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Profile Photo */
+    .profile-card-photo {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 70%;
+      z-index: 2;
+      overflow: hidden;
+      border-radius: 0 0 24px 24px;
+    }
+
+    .profile-card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      filter: brightness(1.05) contrast(1.05);
+    }
+
+    /* Behind Glow Effect */
+    .profile-card-glow {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      right: -50%;
+      bottom: -50%;
+      background: radial-gradient(circle at center,
+          rgba(157, 143, 184, 0.4) 0%,
+          rgba(113, 196, 255, 0.2) 30%,
+          transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+      filter: blur(40px);
+    }
+
+    .profile-card:hover .profile-card-glow {
+      opacity: 1;
+    }
+
+    /* Hover State */
+    .profile-card:hover {
+      border-color: rgba(157, 143, 184, 0.4);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+        0 0 60px rgba(157, 143, 184, 0.3);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+    }
+
+    .hero-subtitle {
+      font-size: var(--font-size-lg);
+      color: var(--color-accent-primary);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .hero-title {
+      font-size: var(--font-size-6xl);
+      margin-bottom: var(--spacing-md);
+      line-height: 1.1;
+    }
+
+    .hero-description {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-xl);
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: var(--spacing-md);
+      flex-wrap: wrap;
+    }
+
+    /* Scroll Stack Container */
+    .scroll-stack-container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--spacing-2xl) 0;
+      padding-bottom: 10rem;
+      /* Reduced from 50rem for less gap */
+    }
+
+    /* Stack Cards */
+    .stack-card {
+      position: relative;
+      width: 100%;
+      margin-bottom: 100px;
+      /* Fixed spacing between cards */
+      transform-origin: top center;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    /* Scroll Stack End Spacer */
+    .scroll-stack-end {
+      width: 100%;
+      height: 1px;
+      visibility: hidden;
+    }
+
+    .stack-card-content {
+      background: rgba(20, 20, 35, 1);
+      /* Fully opaque to hide content below */
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(157, 143, 184, 0.2);
+      border-radius: 24px;
+      padding: var(--spacing-xl);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 100%;
+      max-width: 900px;
+      min-height: 400px;
+      /* Ensure uniform card heights */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stack-card:hover .stack-card-content {
+      border-color: rgba(157, 143, 184, 0.4);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+        0 0 40px rgba(157, 143, 184, 0.2);
+    }
+
+    /* Stack Card Header */
+    .stack-card-header {
+      margin-bottom: var(--spacing-lg);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 1px solid rgba(157, 143, 184, 0.1);
+    }
+
+    .stack-card-date {
+      display: inline-block;
+      font-size: var(--font-size-sm);
+      color: var(--color-accent-primary);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-sm);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .stack-card-title {
+      font-size: var(--font-size-3xl);
+      margin: var(--spacing-xs) 0;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .stack-card-company {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-muted);
+      margin: 0;
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* Stack Card Body */
+    .stack-card-body {
+      color: var(--color-text-secondary);
+      line-height: var(--line-height-relaxed);
+    }
+
+    /* Capabilities Grid */
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--spacing-xl) 0;
+    }
+
+    /* Capability Card */
+    .capability-card {
+      position: relative;
+      perspective: 1000px;
+      cursor: pointer;
+      transition: transform 0.1s ease-out;
+    }
+
+    .capability-card-inner {
+      background: linear-gradient(135deg, rgba(20, 20, 35, 0.9), rgba(30, 30, 50, 0.85));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(157, 143, 184, 0.2);
+      border-radius: 24px;
+      padding: var(--spacing-2xl);
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .capability-card:hover .capability-card-inner {
+      border-color: rgba(157, 143, 184, 0.4);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+        0 0 40px rgba(157, 143, 184, 0.2);
+    }
+
+    .capability-icon {
+      font-size: 4rem;
+      margin-bottom: var(--spacing-lg);
+      filter: drop-shadow(0 4px 12px rgba(157, 143, 184, 0.3));
+      transition: transform 0.3s ease;
+    }
+
+    .capability-card:hover .capability-icon {
+      transform: scale(1.1) translateZ(20px);
+    }
+
+    .capability-title {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-lg);
+      letter-spacing: -0.02em;
+    }
+
+    .capability-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex-grow: 1;
+    }
+
+    .capability-list li {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-lg);
+      line-height: 1.8;
+      margin-bottom: var(--spacing-md);
+      padding-left: var(--spacing-md);
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .capability-list li:before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--color-accent-primary);
+      opacity: 0.7;
+      transition: all 0.2s ease;
+    }
+
+    .capability-card:hover .capability-list li:before {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    .capability-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .capabilities-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+      }
+
+      .capability-card-inner {
+        min-height: 300px;
+        padding: var(--spacing-xl);
+      }
+
+      .capability-icon {
+        font-size: 3rem;
+      }
+
+      .capability-title {
+        font-size: var(--font-size-2xl);
+      }
+
+      .capability-list li {
+        font-size: var(--font-size-base);
+      }
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-md);
+    }
+
+    .skill-category h3 {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--spacing-sm);
+      color: var(--color-accent-primary);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-xs);
+    }
+
+    .skill-tag {
+      padding: var(--spacing-xs) var(--spacing-sm);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      transition: all var(--transition-base);
+    }
+
+    .skill-tag:hover {
+      border-color: var(--color-accent-primary);
+      color: var(--color-text-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Education Grid */
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .education-card h3 {
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .education-degree {
+      color: var(--color-accent-primary);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .education-date {
+      color: var(--color-text-muted);
+      font-size: var(--font-size-sm);
+    }
+
+    /* Contact Section */
+    .contact-content {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-xl);
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding: var(--spacing-sm) var(--spacing-lg);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-medium);
+      transition: all var(--transition-base);
+    }
+
+    .contact-link:hover {
+      border-color: var(--color-accent-primary);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      padding: var(--spacing-xl) 0;
+      text-align: center;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+    }
+
+    /* Mobile Menu */
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: var(--font-size-4xl);
+      }
+
+      .hero-description {
+        font-size: var(--font-size-base);
+      }
+
+      /* Scroll Stack Mobile */
+      .scroll-stack-container {
+        padding: var(--spacing-lg) var(--spacing-sm);
+      }
+
+      .stack-card {
+        top: 80px;
+        height: auto;
+        /* Auto height on mobile */
+        min-height: 80vh;
+        margin-bottom: 0;
+      }
+
+      /* Profile Card Mobile */
+      .profile-card-container {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 320px;
+        height: 400px;
+        margin: var(--spacing-xl) auto;
+      }
+
+      .profile-card {
+        border-radius: 20px;
+      }
+
+      .profile-card-name {
+        font-size: 24px;
+      }
+
+      .profile-card-title {
+        font-size: 12px;
+      }
+
+      .profile-card-pattern {
+        width: 60px;
+        height: 60px;
+        top: 15px;
+        right: 15px;
+      }
+
+      .profile-card-info {
+        top: 20px;
+        padding: 0 20px;
+      }
+
+      #hero {
+        flex-direction: column;
+        padding-top: 80px;
+      }
+
+      .hero-content {
+        text-align: center;
+        max-width: 100%;
+        order: 2;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background Gradient Orbs -->
+  <div class="gradient-bg">
+    <div class="gradient-orb gradient-orb-1"></div>
+    <div class="gradient-orb gradient-orb-2"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo">PS LAB</div>
+      <ul class="nav-menu">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="lab.html">Lab</a></li>
+        <li><a href="#skills">Capabilities</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div id="hero-canvas"></div>
+
+    <!-- Profile Card with 3D Tilt Effect -->
+    <div class="profile-card-container">
+      <div class="profile-card" id="profileCard">
+        <!-- Card Background Gradient -->
+        <div class="profile-card-gradient"></div>
+
+        <!-- Geometric Pattern Accent -->
+        <div class="profile-card-pattern"></div>
+
+        <!-- Profile Information -->
+        <div class="profile-card-info">
+          <h2 class="profile-card-name">Pratik Sagvekar</h2>
+          <p class="profile-card-title">AI Engineer & Prompt Specialist</p>
+        </div>
+
+        <!-- Profile Photo -->
+        <div class="profile-card-photo">
+          <img src="profile-photo.jpg" alt="Pratik Sagvekar">
+        </div>
+
+        <!-- Behind Glow Effect -->
+        <div class="profile-card-glow"></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="hero-content fade-in-up">
+        <p class="hero-subtitle">Building Reliable, Ethical AI Systems</p>
+        <h1 class="hero-title">Pratik Sagvekar</h1>
+        <p class="hero-description">
+          I design AI workflows that work in production — structured, reproducible, and built for real-world use cases,
+          not demos.
+        </p>
+        <div class="hero-buttons">
+          <a href="#experience" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">About Me</h2>
+      <div class="glass-card reveal" style="max-width: 800px; margin: 0 auto;">
+        <p
+          style="font-size: var(--font-size-lg); line-height: var(--line-height-relaxed); margin-bottom: var(--spacing-md);">
+          I'm a B.Tech Computer Science student focused on <strong>Generative AI and prompt
+            engineering</strong>.
+          My work centers on building systems that are structured, ethical, and solve practical problems — not just
+          experiments.
+        </p>
+        <p
+          style="font-size: var(--font-size-base); line-height: var(--line-height-relaxed); margin-bottom: var(--spacing-md);">
+          Recently, I built an AI-powered Resume & LinkedIn optimizer that tailors resume bullets for specific roles,
+          generates ATS-safe LinkedIn sections, flags missing skills, and enforces ethical constraints
+          (no fabricated experience). The system uses structured prompts with validation rules to ensure reliable
+          outputs.
+        </p>
+        <p style="font-size: var(--font-size-base); line-height: var(--line-height-relaxed); margin-bottom: 0;">
+          My approach emphasizes <strong>output reliability, documentation, and reproducible
+            workflows</strong>.
+          I'm seeking a paid GenAI internship where I can contribute through disciplined experimentation
+          and real-world application.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Experience</h2>
+      <p class="reveal"
+        style="text-align: center; max-width: 700px; margin: 0 auto var(--spacing-xl) auto; font-size: var(--font-size-lg); color: var(--color-text-secondary);">
+        Each role below highlights not just what I did, but the systems and workflows I built.
+      </p>
+
+      <!-- Scroll Stack Container -->
+      <div class="scroll-stack-container" id="experienceStack">
+
+        <!-- Experience Card 1 -->
+        <div class="stack-card" data-index="0">
+          <div class="stack-card-content">
+            <div class="stack-card-header">
+              <span class="stack-card-date">December 2025 - Present (2 months)</span>
+              <h3 class="stack-card-title">Generative AI Prompt Engineering</h3>
+              <p class="stack-card-company">Independent Project</p>
+            </div>
+
+            <div class="stack-card-body">
+              <p style="margin-bottom: var(--spacing-sm);">
+                Designed and documented a prompt-based Generative AI system for resume and LinkedIn profile
+                optimization.
+              </p>
+
+              <p style="margin-bottom: var(--spacing-xs); margin-top: var(--spacing-md);"><strong>System
+                  Lens:</strong>
+              </p>
+              <ul
+                style="margin-left: var(--spacing-md); color: var(--color-text-secondary); margin-bottom: var(--spacing-sm);">
+                <li>Designed a modular prompt architecture with defined input/output contracts</li>
+                <li>Implemented validation rules to detect hallucinations, missing skills, and unsafe claims</li>
+                <li>Built role-specific prompt templates (resume optimization, LinkedIn About, ATS alignment)</li>
+                <li>Emphasized reproducibility, documentation, and deterministic outputs over demos</li>
+              </ul>
+
+              <p style="margin-top: var(--spacing-sm); color: var(--color-text-muted); font-size: var(--font-size-sm);">
+                <strong>Concepts:</strong> Prompt Chaining · Output Validation · Ethical Guardrails · Reproducible
+                Workflows
+              </p>
+
+              <p style="margin-top: var(--spacing-sm); color: var(--color-text-muted); font-size: var(--font-size-sm);">
+                Project documented on GitHub with reproducible workflows and showcased via Notion portfolio.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Card 2 -->
+        <div class="stack-card" data-index="1">
+          <div class="stack-card-content">
+            <div class="stack-card-header">
+              <span class="stack-card-date">November 2025 - Present (3 months)</span>
+              <h3 class="stack-card-title">Social Media Intern</h3>
+              <p class="stack-card-company">ITM Business School, Mumbai</p>
+            </div>
+
+            <div class="stack-card-body">
+              <p style="margin-bottom: var(--spacing-sm);">
+                Supporting end-to-end media operations for campus events, podcasts, and student activities.
+                Creating digital content, managing on-ground coverage, and coordinating with faculty and student
+                teams.
+              </p>
+
+              <p style="margin-bottom: var(--spacing-xs); margin-top: var(--spacing-md);"><strong>Hybrid
+                  Contribution:</strong></p>
+              <ul style="margin-left: var(--spacing-md); color: var(--color-text-secondary);">
+                <li>Treated event coverage as an information and coordination workflow</li>
+                <li>Optimized communication between on-ground teams and digital publishing</li>
+                <li>Identified bottlenecks in media delivery and improved turnaround time</li>
+                <li>Applied system thinking to improve event visibility and consistency</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Card 3 -->
+        <div class="stack-card" data-index="2">
+          <div class="stack-card-content">
+            <div class="stack-card-header">
+              <span class="stack-card-date">December 2024 (1 month)</span>
+              <h3 class="stack-card-title">Marketing Intern</h3>
+              <p class="stack-card-company">LetsUpgrade, Mumbai</p>
+            </div>
+
+            <div class="stack-card-body">
+              <p style="margin-bottom: var(--spacing-sm);">
+                Completed an intensive 6-day marketing internship at LetsUpgrade's Navi Mumbai office,
+                contributing to marketing strategies, brand engagement, and audience outreach.
+              </p>
+
+              <p style="margin-bottom: var(--spacing-xs); margin-top: var(--spacing-md);"><strong>Analytical
+                  Lens:</strong></p>
+              <ul
+                style="margin-left: var(--spacing-md); color: var(--color-text-secondary); margin-bottom: var(--spacing-sm);">
+                <li>Broke marketing execution into structured phases (research → planning → execution)</li>
+                <li>Conducted SWOT and competitor analysis to guide content direction</li>
+                <li>Contributed to scripting and budgeting decisions with data-backed reasoning</li>
+                <li>Learned to balance creative output with operational and time constraints</li>
+              </ul>
+
+              <p style="color: var(--color-text-muted); font-size: var(--font-size-sm);">
+                <strong>Focus areas:</strong> Content strategy, SWOT analysis, budget planning, execution
+                workflows
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Card 4 -->
+        <div class="stack-card" data-index="3">
+          <div class="stack-card-content">
+            <div class="stack-card-header">
+              <span class="stack-card-date">January 2024 - September 2024 (9 months)</span>
+              <h3 class="stack-card-title">Co-Founder</h3>
+              <p class="stack-card-company">Royalrims Auto Detailing Doorstep Service, Gulbarga</p>
+            </div>
+
+            <div class="stack-card-body">
+              <p style="margin-bottom: var(--spacing-xs);"><strong>Founder & Systems Role:</strong></p>
+              <ul style="margin-left: var(--spacing-md); color: var(--color-text-secondary);">
+                <li>Built and managed end-to-end service operations for a doorstep business</li>
+                <li>Handled customer acquisition, service delivery, and quality control</li>
+                <li>Worked within real constraints: logistics, pricing, reliability, and customer trust</li>
+                <li>Developed a strong bias toward systems that work outside demos and labs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Spacer for smooth pin release -->
+      <div class="scroll-stack-end"></div>
+    </div>
+    <!-- End of scroll stack container -->
+  </section>
+
+  <!-- Hard Separation: Reset all transforms and ensure normal flow -->
+  <div style="position: relative; transform: none; z-index: 1; clear: both;"></div>
+
+  <!-- Cross-Role Strengths Section - Pattern Map Design -->
+  <section id="cross-role-strengths" class="section" style="
+    position: relative;
+    transform: none;
+    padding: var(--spacing-3xl) 0;
+    padding-top: calc(var(--spacing-3xl) + var(--spacing-2xl));
+    background: rgb(10, 10, 20);
+    z-index: 2;
+    margin-top: 0;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+  ">
+    <div class="container" style="position: relative; transform: none;">
+
+      <!-- Pattern Map Container -->
+      <div class="pattern-map reveal" style="
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: var(--spacing-3xl) 0;
+      ">
+
+        <!-- Connection Lines (SVG) -->
+        <svg style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          z-index: 0;
+        " viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet">
+          <!-- Lines from center to each node -->
+          <line x1="500" y1="400" x2="250" y2="200" stroke="rgba(157, 143, 184, 0.2)" stroke-width="1"
+            stroke-dasharray="4 4" class="connection-line" />
+          <line x1="500" y1="400" x2="750" y2="200" stroke="rgba(157, 143, 184, 0.2)" stroke-width="1"
+            stroke-dasharray="4 4" class="connection-line" />
+          <line x1="500" y1="400" x2="250" y2="600" stroke="rgba(157, 143, 184, 0.2)" stroke-width="1"
+            stroke-dasharray="4 4" class="connection-line" />
+          <line x1="500" y1="400" x2="750" y2="600" stroke="rgba(157, 143, 184, 0.2)" stroke-width="1"
+            stroke-dasharray="4 4" class="connection-line" />
+        </svg>
+
+        <!-- Central Anchor -->
+        <div class="pattern-center" style="
+          position: relative;
+          z-index: 2;
+          text-align: center;
+          max-width: 450px;
+          margin: 0 auto;
+          padding: var(--spacing-2xl);
+          margin-bottom: var(--spacing-3xl);
+        ">
+          <h2 style="
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: -0.02em;
+          ">How I Build Systems</h2>
+          <p style="
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            line-height: var(--line-height-relaxed);
+          ">Core principles that shape my approach to solving problems</p>
+        </div>
+
+        <!-- Pattern Nodes Container -->
+        <div style="
+          position: relative;
+          z-index: 1;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: var(--spacing-3xl);
+          max-width: 900px;
+          margin: 0 auto;
+        ">
+
+          <!-- Node 1: Top Left -->
+          <div class="pattern-node" style="
+            position: relative;
+            padding: var(--spacing-xl);
+            border-left: 2px solid rgba(157, 143, 184, 0.3);
+            transition: all 0.3s ease;
+          ">
+            <h3 style="
+              font-size: var(--font-size-lg);
+              font-weight: var(--font-weight-semibold);
+              color: var(--color-text-primary);
+              margin-bottom: var(--spacing-xs);
+            ">Design for Repeatability</h3>
+            <p style="
+              font-size: var(--font-size-sm);
+              color: var(--color-text-secondary);
+              line-height: var(--line-height-relaxed);
+            ">I build workflows and systems that can be documented, handed off, and scaled—not one-off solutions that
+              only work once</p>
+          </div>
+
+          <!-- Node 2: Top Right -->
+          <div class="pattern-node" style="
+            position: relative;
+            padding: var(--spacing-xl);
+            border-left: 2px solid rgba(157, 143, 184, 0.3);
+            transition: all 0.3s ease;
+          ">
+            <h3 style="
+              font-size: var(--font-size-lg);
+              font-weight: var(--font-weight-semibold);
+              color: var(--color-text-primary);
+              margin-bottom: var(--spacing-xs);
+            ">Translate Technical Complexity</h3>
+            <p style="
+              font-size: var(--font-size-sm);
+              color: var(--color-text-secondary);
+              line-height: var(--line-height-relaxed);
+            ">I break down technical systems into clear, actionable insights for non-technical stakeholders—bridging
+              execution gaps</p>
+          </div>
+
+          <!-- Node 3: Bottom Left -->
+          <div class="pattern-node" style="
+            position: relative;
+            padding: var(--spacing-xl);
+            border-left: 2px solid rgba(157, 143, 184, 0.3);
+            transition: all 0.3s ease;
+          ">
+            <h3 style="
+              font-size: var(--font-size-lg);
+              font-weight: var(--font-weight-semibold);
+              color: var(--color-text-primary);
+              margin-bottom: var(--spacing-xs);
+            ">Validate Before Scaling</h3>
+            <p style="
+              font-size: var(--font-size-sm);
+              color: var(--color-text-secondary);
+              line-height: var(--line-height-relaxed);
+            ">I test outputs, verify edge cases, and ensure reliability before deployment—especially critical for AI
+              systems</p>
+          </div>
+
+          <!-- Node 4: Bottom Right -->
+          <div class="pattern-node" style="
+            position: relative;
+            padding: var(--spacing-xl);
+            border-left: 2px solid rgba(157, 143, 184, 0.3);
+            transition: all 0.3s ease;
+          ">
+            <h3 style="
+              font-size: var(--font-size-lg);
+              font-weight: var(--font-weight-semibold);
+              color: var(--color-text-primary);
+              margin-bottom: var(--spacing-xs);
+            ">Work Within Real Constraints</h3>
+            <p style="
+              font-size: var(--font-size-sm);
+              color: var(--color-text-secondary);
+              line-height: var(--line-height-relaxed);
+            ">I design for real-world limits—budget, time, infrastructure—not idealized conditions that don't exist in
+              production</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Featured Projects</h2>
+      <p class="reveal"
+        style="text-align: center; max-width: 700px; margin: 0 auto var(--spacing-xl) auto; font-size: var(--font-size-lg); color: var(--color-text-secondary);">
+        Projects that demonstrate depth in AI systems, ethical design, and real-world execution.
+      </p>
+
+      <div id="projects-container" style="display: grid; gap: var(--spacing-xl); max-width: 900px; margin: 0 auto;">
+        <!-- Auto-populated from data/active-builds.js where status = "Shipped" -->
+      </div>
+
+      <!-- Lab CTA -->
+      <div class="reveal" style="text-align: center; margin-top: var(--spacing-2xl);">
+        <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+          Want to see what I'm currently building and learning?
+        </p>
+        <a href="lab.html" class="btn btn-secondary">
+          Visit The Lab →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities Section -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Capabilities</h2>
+      <p class="reveal"
+        style="text-align: center; max-width: 700px; margin: 0 auto var(--spacing-2xl) auto; font-size: var(--font-size-lg); color: var(--color-text-secondary);">
+        Hover over each card to explore my skill areas
+      </p>
+
+      <!-- Magnetic Hover Cards Grid -->
+      <div class="capabilities-grid">
+
+        <!-- Thinking Card -->
+        <div class="capability-card" data-card="thinking">
+          <div class="capability-card-inner">
+            <div class="capability-icon">🧠</div>
+            <h3 class="capability-title">Thinking</h3>
+            <ul class="capability-list">
+              <li>AI Systems & Prompt Architecture</li>
+              <li>Workflow Design & Optimization</li>
+              <li>Ethical & Reliable AI Outputs</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Execution Card -->
+        <div class="capability-card" data-card="execution">
+          <div class="capability-card-inner">
+            <div class="capability-icon">⚡</div>
+            <h3 class="capability-title">Execution</h3>
+            <ul class="capability-list">
+              <li>Role-based Prompt Engineering with validation</li>
+              <li>Frontend systems using modern frameworks</li>
+              <li>AI-assisted UX & content structuring</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Systems Card -->
+        <div class="capability-card" data-card="systems">
+          <div class="capability-card-inner">
+            <div class="capability-icon">⚙️</div>
+            <h3 class="capability-title">Systems</h3>
+            <ul class="capability-list">
+              <li>System Documentation & Reproducibility</li>
+              <li>Version control and deployment readiness</li>
+              <li>Client-focused delivery under constraints</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- How I Work Card -->
+        <div class="capability-card" data-card="workflow">
+          <div class="capability-card-inner">
+            <div class="capability-icon">📋</div>
+            <h3 class="capability-title">How I Work</h3>
+            <ul class="capability-list">
+              <li>I document before I build</li>
+              <li>I optimize for reliability, not demos</li>
+              <li>I think in systems, not features</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tools & Certification -->
+      <div class="glass-card reveal"
+        style="max-width: 900px; margin: var(--spacing-2xl) auto 0; padding: var(--spacing-xl);">
+        <div style="padding-top: var(--spacing-lg);">
+          <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: var(--spacing-sm);">
+            <strong style="color: var(--color-text-secondary);">Tools I've worked with:</strong> ChatGPT, Claude,
+            Gemini, Next.js, Tailwind CSS, Framer Motion
+          </p>
+          <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin: 0;">
+            <strong style="color: var(--color-text-secondary);">Certification:</strong> Generative AI Masterclass
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Education</h2>
+
+      <div class="education-grid">
+        <div class="glass-card education-card reveal">
+          <h3>ITM Skills University</h3>
+          <p class="education-degree">Bachelor of Technology - B.Tech, Computer Science</p>
+          <p class="education-date">July 2024 - July 2028</p>
+          <p style="margin-top: var(--spacing-sm); color: var(--color-text-secondary);">
+            Focusing on Generative AI, prompt engineering, and building practical AI systems
+            that solve real-world problems with ethical constraints.
+          </p>
+        </div>
+
+        <div class="glass-card education-card reveal">
+          <h3>Rajendra Mane College of Engineering & Technology</h3>
+          <p class="education-degree">Diploma in Engineering</p>
+          <p class="education-date">2019 - 2021</p>
+          <p style="margin-top: var(--spacing-sm); color: var(--color-text-secondary);">
+            Gained foundational technical knowledge and developed early interest in
+            technology and digital systems.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Let's Connect</h2>
+
+      <div class="contact-content reveal">
+        <p
+          style="font-size: var(--font-size-lg); color: var(--color-text-secondary); margin-bottom: var(--spacing-md);">
+          I'm currently seeking paid GenAI / AI internship opportunities.
+          If you're looking for someone who brings disciplined experimentation and real-world project experience,
+          let's talk.
+        </p>
+
+        <div class="contact-links">
+          <a href="mailto:pratiksagvekar07@gmail.com" class="contact-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            Email Me
+          </a>
+
+          <a href="https://www.linkedin.com/in/pratiksagvekarofficial" target="_blank" rel="noopener noreferrer"
+            class="contact-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+
+        <p style="margin-top: var(--spacing-lg); color: var(--color-text-muted); font-size: var(--font-size-sm);">
+          📍 Kharghar, Navi Mumbai, India
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Pratik Sagvekar. Built with passion for AI and clean code.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Three.js for 3D Background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- PS LAB v2 Data Sources -->
+  <script src="data/active-builds.js"></script>
+  <script src="data/hackathons.js"></script>
+
+  <!-- PS LAB v2 Renderer -->
+  <script src="ps-lab-renderer.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="hero3d.js"></script>
+  <script src="profile-card.js"></script>
+  <script src="scroll-stack.js"></script>
+  <script src="capability-cards.js"></script>
+  <script src="custom-cursor.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Lab — Pratik Sagvekar's active builds and hackathons">
+    <meta name="keywords" content="Pratik Sagvekar, Active Builds, Hackathons, Learning in Public">
+    <meta name="author" content="Pratik Sagvekar">
+
+    <title>The Lab | Pratik Sagvekar</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Lab-specific styles */
+        .lab-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: var(--spacing-4xl) 0 var(--spacing-2xl);
+            background: linear-gradient(135deg, rgba(157, 143, 184, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
+        }
+
+        .lab-hero h1 {
+            font-size: var(--font-size-5xl);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .lab-hero p {
+            font-size: var(--font-size-xl);
+            color: var(--color-text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--color-accent-primary);
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--spacing-lg);
+            transition: all var(--transition-base);
+        }
+
+        .back-link:hover {
+            transform: translateX(-4px);
+        }
+
+        /* Lab Filter Buttons */
+        .lab-filter-btn {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .lab-filter-btn:hover {
+            border-color: var(--color-accent-primary);
+            color: var(--color-text-primary);
+        }
+
+        .lab-filter-btn.active {
+            background: var(--color-accent-primary);
+            border-color: var(--color-accent-primary);
+            color: white;
+        }
+
+        /* Add Entry Button Hover */
+        #add-entry-btn:hover {
+            background: rgba(157, 143, 184, 0.2);
+            border-color: var(--color-accent-primary);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Gradient Orbs -->
+    <div class="gradient-bg">
+        <div class="gradient-orb gradient-orb-1"></div>
+        <div class="gradient-orb gradient-orb-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <div class="logo">PS LAB</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">← Back to Portfolio</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Lab Hero -->
+    <section class="lab-hero">
+        <div class="container">
+            <h1>The Lab</h1>
+            <p>
+                Active builds and hackathons.<br>
+                Updated as I work. No polish, just honest progress.
+            </p>
+            <p
+                style="margin-top: var(--spacing-md); font-size: var(--font-size-base); color: var(--color-text-muted); font-style: italic;">
+                This is ongoing work. Not everything here is finished — but everything is real.
+            </p>
+        </div>
+    </section>
+
+    <!-- Lab Filter Tabs -->
+    <section class="section" style="padding-top: var(--spacing-lg);">
+        <div class="container">
+            <div
+                style="display: flex; justify-content: center; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-2xl); flex-wrap: wrap;">
+                <div id="lab-filters" style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+                    <button class="lab-filter-btn active" data-filter="all">All</button>
+                    <button class="lab-filter-btn" data-filter="active">🧪 Active Builds</button>
+                    <button class="lab-filter-btn" data-filter="hackathon">⚡ Hackathons</button>
+                </div>
+                <button id="add-entry-btn" style="
+                    padding: var(--spacing-sm) var(--spacing-lg);
+                    background: rgba(157, 143, 184, 0.1);
+                    border: 1px solid rgba(157, 143, 184, 0.3);
+                    border-radius: var(--radius-md);
+                    color: var(--color-text-primary);
+                    font-weight: var(--font-weight-medium);
+                    font-size: var(--font-size-sm);
+                    cursor: pointer;
+                    transition: all var(--transition-base);
+                    display: inline-flex;
+                    align-items: center;
+                    gap: var(--spacing-xs);
+                ">
+                    <span style="font-size: 16px;">+</span> Add Entry
+                </button>
+                <button id="clear-drafts-btn" style="
+                    display: none;
+                    padding: var(--spacing-sm) var(--spacing-lg);
+                    background: rgba(239, 68, 68, 0.1);
+                    border: 1px solid rgba(239, 68, 68, 0.3);
+                    border-radius: var(--radius-md);
+                    color: #ef4444;
+                    font-weight: var(--font-weight-medium);
+                    font-size: var(--font-size-sm);
+                    cursor: pointer;
+                    transition: all var(--transition-base);
+                    align-items: center;
+                    gap: var(--spacing-xs);
+                ">
+                    Clear <span class="draft-count">0</span> Draft(s)
+                </button>
+            </div>
+
+            <div id="lab-container" style="max-width: 900px; margin: 0 auto;">
+                <!-- Auto-populated from data/labEntries.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Pratik Sagvekar. Built with passion for AI and clean code.</p>
+            <p style="margin-top: var(--spacing-sm);"><a href="index.html" style="color: var(--color-accent-primary);">←
+                    Back to Portfolio</a></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Three.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- PS LAB Data Source -->
+    <script src="data/labEntries.js"></script>
+
+    <!-- Lab Renderer -->
+    <script src="lab-renderer.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
